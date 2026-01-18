@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apology</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: yellow;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+#container {
+    width: 90%;
+    max-width: 500px;
+    background: #b11226; /* cherry red */
+    color: pink;
+    border-radius: 15px;
+    padding: 20px;
+    box-sizing: border-box;
+    box-shadow: 0 0 15px rgba(0,0,0,0.3);
+}
+
+#textBox {
+    height: 300px;
+    overflow-y: auto;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+button {
+    margin-top: 15px;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 10px;
+    background: lightpink;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button:active {
+    transform: scale(0.96);
+}
+</style>
+</head>
+
+<body>
+
+<div id="container">
+    <div id="textBox"></div>
+    <button id="nextBtn" style="display:none;"></button>
+</div>
+
+<script>
+const texts = [
+`I am sorrryyy baccha mala kharach tula tasa hurtt nhi karaycha hota te bolun mala fkt sangaycha hota ki tu te ajun sangitla nhi mala ani te sangachi paddht chuklii majhii kharach babbyy I am sorryy`,
+
+`Tujhe te text bghun mala jaar vegla vatla ani mg me pn rudely bolayla lagloo majla kharach nhi avadla te I am soo soo sorrryy baabbyyy mala tasa nhi bolayla pahijel hota I am sorryyy ani na tuu tasa bolli na mhaun majha mood thoda bigadla and I am verry sorry for that`,
+
+`Babby mala na kharach nhi avdat tu jevha sorry bolte kivha koni tula kahii bolla even if me I justt don't like that and today I did that and I am verry sorry dfor it baabuu I just spoke anything without thinking and I am sorry for it I know you baabbuu how gooo yu are when it comes to me and I LOVEEE YOUUUU BAABBYYY you are the rarest Moussaieff Red Diamond I have got baabyyy I am really sorry to I just not liked the way you were replying but usually I don't feel the same as today I felt and its totally fine that you were mad on me cuz I messed up`
+];
+
+const buttons = [
+"Rukiye thoda aur",
+"ek aur baat hai sunoo na"
+];
+
+let index = 0;
+let charIndex = 0;
+const speed = 45;
+
+const textBox = document.getElementById("textBox");
+const nextBtn = document.getElementById("nextBtn");
+
+function typeText() {
+    if (charIndex < texts[index].length) {
+        textBox.innerHTML += texts[index].charAt(charIndex);
+        charIndex++;
+        textBox.scrollTop = textBox.scrollHeight;
+        setTimeout(typeText, speed);
+    } else {
+        if (index < buttons.length) {
+            nextBtn.textContent = buttons[index];
+            nextBtn.style.display = "inline-block";
+        }
+    }
+}
+
+nextBtn.onclick = () => {
+    nextBtn.style.display = "none";
+    textBox.innerHTML = "";
+    charIndex = 0;
+    index++;
+    typeText();
+};
+
+typeText();
+</script>
+
+</body>
+</html>
